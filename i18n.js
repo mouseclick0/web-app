@@ -222,7 +222,7 @@
       "dday.calculate": "디데이 확인하기",
       "dday.reset": "초기화",
       "dday.result.idle": "목표일과 기준일을 입력한 뒤 확인하세요.",
-      "dday.result.minus": "기준일 {base} 기준, 목표일 {target}까지 {n}일 남았습니다.",
+      "dday.result.minus": "기준일 {base} 기준,\n목표일 {target}까지 {n}일 남았습니다.",
       "dday.result.day": "기준일 {base}과 목표일 {target}이 같은 날입니다. 오늘이 D-Day입니다.",
       "dday.result.plus": "목표일 {target}로부터 기준일 {base}까지 {n}일 지났습니다.",
       "dday.note": "이 계산기는 날짜 차이만 구합니다(초일불산입). 오늘이 1일이고 내일이 2일이면 D-1입니다. 사귄 날을 1일로 세는 100일 계산과는 다릅니다.",

@@ -52,7 +52,11 @@
       });
     }
 
-    if (w.__WTB_INITIAL_VIEW__ === name) open();
+    if (w.__WTB_INITIAL_VIEW__ === name) {
+      try {
+        open();
+      } catch (err) {}
+    }
   }
 
   w.wtbIsToolLink = isToolLink;

@@ -4472,11 +4472,11 @@
       if (speechView) speechView.hidden = view !== speechView;
       if (pickerView) pickerView.hidden = view !== pickerView;
       if (chessView) chessView.hidden = view !== chessView;
-      if (view !== tetrisView) {
+      if (tetrisView && view !== tetrisView) {
         pauseTetris(true);
         stopTetrisBgm();
       }
-      if (view !== memoryView) {
+      if (memoryView && view !== memoryView) {
         stopMemoryTimer();
       }
       if (view !== noiseView && typeof window.stopNoise === "function") {
@@ -4529,6 +4529,7 @@
     }
 
     function setMineStatus(message, kind) {
+      if (!mineStatus) return;
       mineStatus.textContent = message;
       mineStatus.className = "mine-status" + (kind ? " " + kind : "");
     }
@@ -4822,41 +4823,42 @@
       return true;
     }
 
-    openLottoBtn.addEventListener("click", (event) => {
+    if (openLottoBtn) openLottoBtn.addEventListener("click", (event) => {
       if (goHomeToolLink(openLottoBtn, event)) return;
       event.preventDefault();
       showView(lottoView);
-      drawBtn.focus();
+      if (drawBtn) drawBtn.focus();
     });
 
-    backHomeBtn.addEventListener("click", () => {
+    if (backHomeBtn) backHomeBtn.addEventListener("click", () => {
       if (window.__WTB_TOOL_PAGE__) {
         location.href = "index.html";
         return;
       }
       showView(homeView);
-      openLottoBtn.focus();
+      if (openLottoBtn) openLottoBtn.focus();
     });
 
-    openMinesweeperBtn.addEventListener("click", (event) => {
+    if (openMinesweeperBtn) openMinesweeperBtn.addEventListener("click", (event) => {
       if (goHomeToolLink(openMinesweeperBtn, event)) return;
       event.preventDefault();
       showView(minesweeperView);
       resetMinesweeper();
-      mineResetBtn.focus();
+      if (mineResetBtn) mineResetBtn.focus();
     });
 
-    backHomeFromMinesweeperBtn.addEventListener("click", () => {
+    if (backHomeFromMinesweeperBtn) backHomeFromMinesweeperBtn.addEventListener("click", () => {
       stopMineTimer();
       if (window.__WTB_TOOL_PAGE__) {
         location.href = "index.html";
         return;
       }
       showView(homeView);
-      openMinesweeperBtn.focus();
+      if (openMinesweeperBtn) openMinesweeperBtn.focus();
     });
 
     function setTetrisStatus(message, kind) {
+      if (!tetrisStatus) return;
       tetrisStatus.textContent = message;
       tetrisStatus.className = "tetris-status" + (kind ? " " + kind : "");
     }
@@ -5321,15 +5323,15 @@
       }
     }
 
-    openTetrisBtn.addEventListener("click", (event) => {
+    if (openTetrisBtn) openTetrisBtn.addEventListener("click", (event) => {
       if (goHomeToolLink(openTetrisBtn, event)) return;
       event.preventDefault();
       showView(tetrisView);
       prepareTetrisView();
-      tetrisStartBtn.focus();
+      if (tetrisStartBtn) tetrisStartBtn.focus();
     });
 
-    backHomeFromTetrisBtn.addEventListener("click", () => {
+    if (backHomeFromTetrisBtn) backHomeFromTetrisBtn.addEventListener("click", () => {
       pauseTetris(true);
       stopTetrisBgm();
       if (window.__WTB_TOOL_PAGE__) {
@@ -5337,7 +5339,7 @@
         return;
       }
       showView(homeView);
-      openTetrisBtn.focus();
+      if (openTetrisBtn) openTetrisBtn.focus();
     });
 
     const GOMOKU_MAX_LEVEL = 99;
@@ -5356,6 +5358,7 @@
     let gomokuAiTimer = null;
 
     function setGomokuStatus(message, kind) {
+      if (!gomokuStatus) return;
       gomokuStatus.textContent = message;
       gomokuStatus.className = "gomoku-status" + (kind ? " " + kind : "");
     }
@@ -5367,6 +5370,7 @@
     }
 
     function updateGomokuHud() {
+      if (!gomokuLevelHud || !gomokuYouHud || !gomokuAiHud || !gomokuTurnHud) return;
       gomokuLevelHud.textContent = String(gomokuLevel);
       gomokuYouHud.textContent = t(gomokuPlayer === "black" ? "gomoku.hud.black" : "gomoku.hud.white");
       gomokuAiHud.textContent = t(gomokuAi === "black" ? "gomoku.hud.black" : "gomoku.hud.white");
@@ -5683,15 +5687,15 @@
       if (!gomokuRunning) setGomokuStatus(t("gomoku.status.idle"));
     }
 
-    openGomokuBtn.addEventListener("click", (event) => {
+    if (openGomokuBtn) openGomokuBtn.addEventListener("click", (event) => {
       if (goHomeToolLink(openGomokuBtn, event)) return;
       event.preventDefault();
       showView(gomokuView);
       prepareGomokuView();
-      gomokuStartBtn.focus();
+      if (gomokuStartBtn) gomokuStartBtn.focus();
     });
 
-    backHomeFromGomokuBtn.addEventListener("click", () => {
+    if (backHomeFromGomokuBtn) backHomeFromGomokuBtn.addEventListener("click", () => {
       if (gomokuAiTimer) {
         clearTimeout(gomokuAiTimer);
         gomokuAiTimer = null;
@@ -5701,13 +5705,13 @@
         return;
       }
       showView(homeView);
-      openGomokuBtn.focus();
+      if (openGomokuBtn) openGomokuBtn.focus();
     });
 
-    gomokuStartBtn.addEventListener("click", startGomokuGame);
-    gomokuRestartBtn.addEventListener("click", startGomokuGame);
+    if (gomokuStartBtn) gomokuStartBtn.addEventListener("click", startGomokuGame);
+    if (gomokuRestartBtn) gomokuRestartBtn.addEventListener("click", startGomokuGame);
 
-    gomokuBoard.addEventListener("click", function (event) {
+    if (gomokuBoard) gomokuBoard.addEventListener("click", function (event) {
       const btn = event.target.closest(".gomoku-cell");
       if (!btn || !gomokuRunning || gomokuEnded || gomokuTurn !== gomokuPlayer) return;
       const row = Number(btn.dataset.row);
@@ -5751,6 +5755,7 @@
     let memoryTimerId = null;
 
     function setMemoryStatus(message, kind) {
+      if (!memoryStatus) return;
       memoryStatus.textContent = message;
       memoryStatus.className = "memory-status" + (kind ? " " + kind : "");
     }
@@ -5777,6 +5782,7 @@
     }
 
     function updateMemoryHud() {
+      if (!memoryPairsHud || !memoryTimeHud || !memoryMovesHud || !memoryAccuracyHud) return;
       memoryPairsHud.textContent = memoryPairs + " / " + memoryConfig().pairs;
       memoryTimeHud.textContent = formatMemoryTime(memoryElapsed);
       memoryMovesHud.textContent = String(memoryMoves);
@@ -5937,12 +5943,12 @@
       setMemoryStatus(t("memory.status.idle"));
     }
 
-    openMemoryBtn.addEventListener("click", (event) => {
+    if (openMemoryBtn) openMemoryBtn.addEventListener("click", (event) => {
       if (goHomeToolLink(openMemoryBtn, event)) return;
       event.preventDefault();
       showView(memoryView);
       prepareMemoryView();
-      memoryStartBtn.focus();
+      if (memoryStartBtn) memoryStartBtn.focus();
     });
 
     if (openFlagBtn && flagView) {
@@ -5969,14 +5975,14 @@
       });
     }
 
-    backHomeFromMemoryBtn.addEventListener("click", () => {
+    if (backHomeFromMemoryBtn) backHomeFromMemoryBtn.addEventListener("click", () => {
       stopMemoryTimer();
       if (window.__WTB_TOOL_PAGE__) {
         location.href = "index.html";
         return;
       }
       showView(homeView);
-      openMemoryBtn.focus();
+      if (openMemoryBtn) openMemoryBtn.focus();
     });
 
     if (backHomeFromFlagBtn && openFlagBtn) {
@@ -6013,8 +6019,8 @@
       });
     }
 
-    memoryStartBtn.addEventListener("click", startMemoryGame);
-    memoryRestartBtn.addEventListener("click", startMemoryGame);
+    if (memoryStartBtn) memoryStartBtn.addEventListener("click", startMemoryGame);
+    if (memoryRestartBtn) memoryRestartBtn.addEventListener("click", startMemoryGame);
 
     memoryDiffButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -6022,13 +6028,13 @@
       });
     });
 
-    memoryBoard.addEventListener("click", function (event) {
+    if (memoryBoard) memoryBoard.addEventListener("click", function (event) {
       const btn = event.target.closest(".memory-tile");
       if (!btn) return;
       flipMemoryCard(Number(btn.dataset.index));
     });
 
-    memoryShareBtn.addEventListener("click", async function () {
+    if (memoryShareBtn) memoryShareBtn.addEventListener("click", async function () {
       const accuracy = memoryAccuracyValue();
       const cols = memoryConfig().cols;
       const text = t("memory.shareText", {
@@ -6051,11 +6057,11 @@
       }
     });
 
-    tetrisStartBtn.addEventListener("click", startTetrisGame);
-    tetrisRestartBtn.addEventListener("click", startTetrisGame);
-    tetrisPauseBtn.addEventListener("click", function () { pauseTetris(false); });
-    tetrisResumeBtn.addEventListener("click", resumeTetris);
-    tetrisMuteBtn.addEventListener("click", function () {
+    if (tetrisStartBtn) tetrisStartBtn.addEventListener("click", startTetrisGame);
+    if (tetrisRestartBtn) tetrisRestartBtn.addEventListener("click", startTetrisGame);
+    if (tetrisPauseBtn) tetrisPauseBtn.addEventListener("click", function () { pauseTetris(false); });
+    if (tetrisResumeBtn) tetrisResumeBtn.addEventListener("click", resumeTetris);
+    if (tetrisMuteBtn) tetrisMuteBtn.addEventListener("click", function () {
       tetrisBgmMuted = !tetrisBgmMuted;
       try {
         localStorage.setItem(TETRIS_BGM_KEY, tetrisBgmMuted ? "1" : "0");
@@ -6081,7 +6087,7 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (tetrisView.hidden) return;
+      if (!tetrisView || tetrisView.hidden) return;
       const tag = (event.target && event.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA") return;
 
@@ -6114,15 +6120,15 @@
       });
     });
 
-    mineResetBtn.addEventListener("click", resetMinesweeper);
+    if (mineResetBtn) mineResetBtn.addEventListener("click", resetMinesweeper);
 
-    mineFlagModeBtn.addEventListener("click", function () {
+    if (mineFlagModeBtn) mineFlagModeBtn.addEventListener("click", function () {
       mineFlagMode = !mineFlagMode;
       mineFlagModeBtn.classList.toggle("active", mineFlagMode);
       mineFlagModeBtn.setAttribute("aria-pressed", mineFlagMode ? "true" : "false");
     });
 
-    mineBoard.addEventListener("click", function (event) {
+    if (mineBoard) mineBoard.addEventListener("click", function (event) {
       const btn = event.target.closest(".mine-cell");
       if (!btn || mineEnded) return;
       const row = Number(btn.dataset.row);
@@ -6134,14 +6140,14 @@
       }
     });
 
-    mineBoard.addEventListener("contextmenu", function (event) {
+    if (mineBoard) mineBoard.addEventListener("contextmenu", function (event) {
       const btn = event.target.closest(".mine-cell");
       if (!btn) return;
       event.preventDefault();
       toggleFlag(Number(btn.dataset.row), Number(btn.dataset.col));
     });
 
-    drawBtn.addEventListener("click", () => {
+    if (drawBtn) drawBtn.addEventListener("click", () => {
       resultsEl.innerHTML = "";
 
       for (let g = 0; g < GAME_COUNT; g++) {
@@ -6185,9 +6191,9 @@
       localizePageLinks();
       updateTetrisMuteBtn();
       if (!mineStarted && !mineEnded) setMineStatus(t("mine.status.idle"));
-      else if (mineEnded && mineStatus.classList.contains("win")) {
+      else if (mineEnded && mineStatus && mineStatus.classList.contains("win")) {
         setMineStatus(t("mine.status.win", { seconds: mineSeconds }), "win");
-      } else if (mineEnded && mineStatus.classList.contains("lose")) {
+      } else if (mineEnded && mineStatus && mineStatus.classList.contains("lose")) {
         setMineStatus(t("mine.status.lose"), "lose");
       } else if (mineStarted) {
         setMineStatus(t("mine.status.playing"));
@@ -6199,8 +6205,8 @@
       if (mineBoard && mineGrid.length) renderMineBoard();
       updateGomokuHud();
       if (!gomokuRunning && !gomokuEnded) setGomokuStatus(t("gomoku.status.idle"));
-      else if (gomokuEnded && gomokuStatus.classList.contains("win")) setGomokuStatus(t("gomoku.status.win", { level: gomokuLevel }), "win");
-      else if (gomokuEnded && gomokuStatus.classList.contains("lose")) setGomokuStatus(t("gomoku.status.lose", { level: gomokuLevel }), "lose");
+      else if (gomokuEnded && gomokuStatus && gomokuStatus.classList.contains("win")) setGomokuStatus(t("gomoku.status.win", { level: gomokuLevel }), "win");
+      else if (gomokuEnded && gomokuStatus && gomokuStatus.classList.contains("lose")) setGomokuStatus(t("gomoku.status.lose", { level: gomokuLevel }), "lose");
       else if (gomokuRunning && gomokuTurn === gomokuAi) setGomokuStatus(t("gomoku.status.aiTurn"));
       else if (gomokuRunning) setGomokuStatus(t("gomoku.status.yourTurn"));
       updateMemoryHud();
@@ -6297,7 +6303,7 @@
   <script src="tool-nav.js"></script>
   <script src="weather.js"></script>
   <script src="calendar.js"></script>
-  <script src="dday.js?v=20260817a"></script>
+  <script src="dday.js?v=20261216a"></script>
   <script src="ip.js"></script>
   <script src="ocr.js"></script>
   <script src="convert.js"></script>

@@ -194,6 +194,14 @@
     var view = $("ddayView");
     if (!view) return;
 
+    var form = $("ddayForm");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        calculate();
+      });
+    }
+
     if (typeof window.wtbWireToolPage === "function") {
       window.wtbWireToolPage({
         name: "dday",
@@ -201,14 +209,6 @@
         backBtn: $("backHomeFromDdayBtn"),
         view: view,
         onOpen: openTool
-      });
-    }
-
-    var form = $("ddayForm");
-    if (form) {
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        calculate();
       });
     }
 

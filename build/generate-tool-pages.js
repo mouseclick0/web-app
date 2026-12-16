@@ -65,9 +65,9 @@ const TOOLS = [
     id: "calendar",
     viewId: "calendarView",
     backBtnId: "backHomeFromCalendarBtn",
-    title: "양력/음력 변환기 | WebToolBay",
+    title: "양력 음력 변환기 | 음력 생일·날짜 계산 | WebToolBay",
     description:
-      "양력과 음력 날짜를 서로 변환하고 60갑자·12띠를 확인하는 무료 음력 변환기입니다.",
+      "양력을 음력으로, 음력을 양력으로 바로 바꿉니다. 음력 생일·제사 날짜와 윤달, 60갑자·띠까지 확인하는 무료 변환기입니다.",
     guideTitle: "양력/음력 변환 이용 안내",
     intro:
       "음력 생일, 제사·기일, 전통 명절처럼 양력과 음력을 오가야 할 때 쓰는 변환기입니다. 윤달 여부와 60갑자·띠까지 한 화면에서 확인할 수 있어, 달력만으로 헷갈리기 쉬운 날짜를 정리하는 데 도움이 됩니다.",
@@ -102,16 +102,16 @@ const TOOLS = [
     guides: [
       { href: "guides/calendar.html", label: "양력·음력 변환 가이드" },
       { href: "guides/dday.html", label: "디데이 계산 가이드" },
-      { href: "guides/d-plus-minus.html", label: "D−와 D+의 차이" }
+      { href: "guides/d-plus-minus.html", label: "D+란? D−와 D+의 차이" }
     ]
   },
   {
     id: "ip",
     viewId: "ipView",
     backBtnId: "backHomeFromIpBtn",
-    title: "내 아이피 찾기 | WebToolBay",
+    title: "내 아이피 확인 | 공인 IP 조회 | WebToolBay",
     description:
-      "공인 IPv4·IPv6, ISP, 국가·도시 정보를 확인하고 아이피를 복사할 수 있는 무료 조회 도구입니다.",
+      "지금 쓰는 공인 아이피를 바로 확인합니다. IPv4·IPv6, ISP, 국가·도시를 조회하고 복사할 수 있습니다.",
     guideTitle: "내 아이피 찾기 이용 안내",
     intro:
       "서버 설정, 원격 접속 허용, VPN 동작 확인처럼 “지금 내 공인 IP가 무엇인지”가 필요할 때 씁니다. IPv4와 IPv6, ISP, 대략적인 국가·도시 정보를 한눈에 보고 복사할 수 있습니다.",
@@ -338,9 +338,9 @@ const TOOLS = [
     id: "speech",
     viewId: "speechView",
     backBtnId: "backHomeFromSpeechBtn",
-    title: "5분 발표 분량 계산기 | 발표 시간·글자 수 | WebToolBay",
+    title: "5분 발표 분량 계산기 | 대본 시간·글자 수 | WebToolBay",
     description:
-      "대본만 붙여 넣으면 5분 발표 분량과 예상 시간을 바로 계산합니다. 글자 수·목표 대비 과부족까지 나오는 무료 발표 시간 계산기입니다.",
+      "5분 발표가 몇 자인지 바로 계산합니다. 대본을 붙여 넣으면 예상 시간, 글자 수, 목표 대비 과부족이 나옵니다.",
     guideTitle: "발표 시간 계산기 이용 안내",
     intro:
       "5분·10분 제한 발표에 맞춰 원고가 긴지 짧은지를 숫자로 확인하는 계산기입니다. 대본을 넣고 말하기 속도와 목표 시간을 고르면, 예상 소요와 줄이거나 늘려야 할 분량이 바로 나옵니다. 수업·면접·브리핑 준비에 쓰면 리허설 전에 분량을 먼저 잡을 수 있습니다.",
@@ -422,7 +422,7 @@ const TOOLS = [
     ],
     guides: [
       { href: "guides/dday.html", label: "디데이 계산 가이드" },
-      { href: "guides/d-plus-minus.html", label: "D−와 D+의 차이" },
+      { href: "guides/d-plus-minus.html", label: "D+란? D−와 D+의 차이" },
       { href: "guides/calendar.html", label: "양력·음력 변환 가이드" }
     ]
   },
@@ -770,16 +770,16 @@ const TOOLS = [
       { href: "guides/flag.html", label: "나라 국기 맞추기 가이드" },
       { href: "guides/capital.html", label: "나라 수도 맞추기 가이드" },
       { href: "guides/capital-quiz-practice.html", label: "세계 수도 복습법" },
-      { href: "guides/tricolor-flags.html", label: "독일·프랑스·러시아 국기 차이" }
+      { href: "guides/tricolor-flags.html", label: "프랑스·독일·러시아 국기 구별" }
     ]
   },
   {
     id: "capital",
     viewId: "capitalView",
     backBtnId: "backHomeFromCapitalBtn",
-    title: "나라 수도 맞추기 | 4지선다 퀴즈 | WebToolBay",
+    title: "나라 수도 맞추기 | 세계 수도 퀴즈 | WebToolBay",
     description:
-      "나라 수도 맞추기 퀴즈입니다. 나라 이름과 국기를 보고 그 나라의 도시 4개 중 수도를 고르세요.",
+      "나라 수도 맞추기 퀴즈입니다. 나라 이름과 국기를 보고 도시 4개 중에서 수도를 고르세요. 설치 없이 바로 풀 수 있습니다.",
     guideTitle: "나라 수도 맞추기 이용 안내",
     intro:
       "나라 이름과 국기를 힌트로 수도를 고르는 퀴즈입니다. 국기 맞추기와 함께 쓰면 나라·수도·국기 세 정보를 한 세트로 익히기 쉽습니다.",

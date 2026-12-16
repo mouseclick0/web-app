@@ -10,8 +10,8 @@
 
   var I18N = {
     ko: {
-      "meta.title": "WebToolBay — 날씨·음력·IP·무료 웹 유틸리티",
-      "meta.description": "WebToolBay에서 날씨, 양력·음력 변환, 내 아이피 찾기, 이미지 텍스트 추출·형식 변환·자르기·색상 추출, 발표 시간 계산, 학습용 체스·지리 퀴즈를 무료로 이용하세요.",
+      "meta.title": "WebToolBay - D+ 계산기, 음력 변환, 무료 웹 도구",
+      "meta.description": "D+ 계산기, 양력·음력 변환, 내 아이피 확인, 5분 발표 분량 계산, 이미지 텍스트 추출을 설치 없이 바로 쓰세요. 사용 가이드와 개인정보처리방침을 제공합니다.",
       "lang.aria": "언어 선택",
       "nav.aria": "주요 메뉴",
       "nav.home": "홈",

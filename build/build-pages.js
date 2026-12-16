@@ -551,7 +551,7 @@ function buildSitemap() {
       return (
         "  <url><loc>" +
         u.loc +
-        "</loc><changefreq>" +
+        "</loc><lastmod>2026-12-16</lastmod><changefreq>" +
         u.freq +
         "</changefreq><priority>" +
         u.pri +
